@@ -1,0 +1,34 @@
+// MSFD.h
+// header file for MSFD (Mult-Scale Fractional Derivative) Filtering
+// 
+// Author: Zachary Morrison
+
+#ifndef MSFD_H
+
+#define MSFD_H
+
+#include <opencv2/core.hpp>
+#include <opencv2/highgui.hpp>
+#include <opencv2/imgproc.hpp>
+#include <opencv2/features2d.hpp>
+using namespace cv;
+
+class MSFD
+{
+public:
+	MSFD();
+	~MSFD();
+
+	Mat filter(Mat image);
+
+private:
+
+	double fractionalDerivaiveX(Mat image, int x, int y, double alpha);
+	double fractionalDerivaiveY(Mat image, int x, int y, double alpha);
+
+	double alphaK(double alpha, int k);
+
+};
+
+
+#endif // !MSFD_H
