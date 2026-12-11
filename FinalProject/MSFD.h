@@ -19,12 +19,15 @@ public:
 	MSFD();
 	~MSFD();
 
-	Mat filter(Mat image);
+	Mat filter(Mat image, double aMin, double aMax);
 
 private:
 
 	double fractionalDerivaiveX(Mat image, int x, int y, double alpha);
 	double fractionalDerivaiveY(Mat image, int x, int y, double alpha);
+
+	double entropy(Mat image, int x, int y, int eRange);
+	double variance(Mat image, int x, int y, int vRange);
 
 	double alphaK(double alpha, int k);
 

@@ -13,6 +13,21 @@
 
 using namespace cv;
 
+// SIFTKeypoints - 
+// Preconditions: 
+// Postconditions:
+Mat SIFTKeypoints(Mat image) {
+	Ptr<SIFT> detector = SIFT::create();
+
+	std::vector<KeyPoint> keypoints1, keypoints2;
+	Mat descriptors1, descriptors2;
+	detector->detectAndCompute(image, noArray(), keypoints1, descriptors1);
+
+	drawKeypoints(image, keypoints1, image);
+
+	return image;
+}
+
 
 // main - 
 // Preconditions: 
@@ -23,7 +38,10 @@ int main(int argc, char* argv[]) {
 
 	MSFD filterMSFD = MSFD();
 
-	image = filterMSFD.filter(image);
+	image = filterMSFD.filter(image, 0.0, 10.0);
+
+	// testing
+	image = SIFTKeypoints(image);
 
 	namedWindow("Filtered Image");
 	imshow("Filtered Image", image);
