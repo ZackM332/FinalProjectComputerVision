@@ -1,6 +1,6 @@
 // MSFD.cpp
-// class file for MSFD (Mult-Scale Fractional Derivative) Filtering
-// 
+// Class file for MSFD (Mult-Scale Fractional Derivative) Filtering.
+// Assumes that there is a matching header file within this project.
 // Author: Zachary Morrison
 
 #include "MSFD.h"
@@ -15,23 +15,24 @@
 using namespace cv;
 
 // MSFD - Constructor Method for MSFD filtering
-// Preconditions: 
-// Postconditions: 
+// Preconditions: None
+// Postconditions: A MSFD object is created
 MSFD::MSFD() {
 
 }
 
 // ~MSFD - Deconstructor Method for MSFD filtering
-// Preconditions: 
-// Postconditions: 
+// Preconditions: The MSFD object exists
+// Postconditions: The MSFD object is deleted
 MSFD::~MSFD() {
 
 }
 
-// filter - 
-// Preconditions: 
-// Postconditions: 
-Mat MSFD::filter(Mat image, double aMin, double aMax)
+// filter - Apply Multi-Scale Fractional Derivative filtering to a given image as defined in
+// this article: https://ieeexplore.ieee.org/document/11044024
+// Preconditions: Mat image is a valid image, aMin < aMax
+// Postconditions: a filtered verison of Mat image is returned
+Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 {
 	cvtColor(image, image, COLOR_BGR2GRAY);
 
@@ -57,7 +58,7 @@ Mat MSFD::filter(Mat image, double aMin, double aMax)
 			}
 
 			// entropy
-			entMatrix[r][c] = variance(image, r, c, 5);
+			entMatrix[r][c] = entropy(image, r, c, 5);
 			if (entMin > entMatrix[r][c] || entMin == -1) {
 				entMin = entMatrix[r][c];
 			}
@@ -100,7 +101,6 @@ Mat MSFD::filter(Mat image, double aMin, double aMax)
 		for (int c = 0; c < image.cols; c++) {
 			
 			// Note to self: greyscale converted Mats use type uchar for each x, y
-			// also: I'm using a set alpha untill adaptive alpha is finished
 			double fdx = fractionalDerivaiveX(image, r, c, alphaMatrix[r][c]);
 			double fdy = fractionalDerivaiveY(image, r, c, alphaMatrix[r][c]);
 
@@ -120,9 +120,10 @@ Mat MSFD::filter(Mat image, double aMin, double aMax)
 	return imageCopy;
 }
 
-// fractionalDerivaiveX - 
-// Preconditions: 
-// Postconditions: 
+// fractionalDerivaiveX - Performs fractional derivative calculation on the x-axis for
+// a given x, y center in Mat image
+// Preconditions: Mat image is a greyscale image with each pixel represented by a uchar
+// Postconditions: x-axis fractional derivative calculation results are returned
 double MSFD::fractionalDerivaiveX(Mat image, int x, int y, double alpha)
 {
 	double fdx = 0.0;
@@ -143,9 +144,10 @@ double MSFD::fractionalDerivaiveX(Mat image, int x, int y, double alpha)
 	return fdx;
 }
 
-// fractionalDerivaiveY - 
-// Preconditions: 
-// Postconditions: 
+// fractionalDerivaiveY - Performs fractional derivative calculation on the y-axis for
+// a given x, y center in Mat image
+// Preconditions: Mat image is a greyscale image with each pixel represented by a uchar
+// Postconditions: y-axis fractional derivative calculation results are returned
 double MSFD::fractionalDerivaiveY(Mat image, int x, int y, double alpha)
 {
 	double fdy = 0.0;
@@ -169,8 +171,8 @@ double MSFD::fractionalDerivaiveY(Mat image, int x, int y, double alpha)
 // variance - variance calculation in range eRange * 2 centered on x, y on Mat image
 // uses a modified version of geeksforgeeks.org's C++ implementation of variance 
 // https://www.geeksforgeeks.org/dsa/program-for-variance-and-standard-deviation-of-an-array/
-// Preconditions: 
-// Postconditions: 
+// Preconditions: Mat image is a greyscale image with each pixel represented by a uchar
+// Postconditions: The variance for the given area in Mat image is returned
 double MSFD::variance(Mat image, int x, int y, int vRange)
 {
 	double sum = 0.0;
@@ -211,8 +213,8 @@ double MSFD::variance(Mat image, int x, int y, int vRange)
 // entropy - shannon entropy calculation in range eRange * 2 centered on x, y on Mat image
 // uses a modified version of rosetta.org's C++ implementation of shannon entropy 
 // https://rosettacode.org/wiki/Entropy#C++
-// Preconditions: 
-// Postconditions: 
+// Preconditions: Mat image is a greyscale image with each pixel represented by a uchar
+// Postconditions: The entropy for the given area in Mat image is returned
 double MSFD::entropy(Mat image, int x, int y, int eRange)
 {
 	int count = 0;
@@ -241,9 +243,9 @@ double MSFD::entropy(Mat image, int x, int y, int eRange)
 	return e;
 }
 
-// alphaK - 
-// Preconditions: 
-// Postconditions: 
+// alphaK - Calculates the Alpha-K coefficient for a given Alpha and K
+// Preconditions: alpha and k are valid numbers
+// Postconditions: The Alpha-K coefficient for the given Alpha and K is returned
 double MSFD::alphaK(double alpha, int k)
 {
 	int absK = abs(k);

@@ -1,6 +1,6 @@
 // MSFD.h
-// header file for MSFD (Mult-Scale Fractional Derivative) Filtering
-// 
+// Header file for MSFD (Mult-Scale Fractional Derivative) Filtering.
+// Assumes that a class implementation exists within the project (MSFD.cpp).
 // Author: Zachary Morrison
 
 #ifndef MSFD_H
@@ -19,7 +19,7 @@ public:
 	MSFD();
 	~MSFD();
 
-	Mat filter(Mat image, double aMin, double aMax);
+	Mat filter(Mat image, double aMin, double aMax, int vRange, int eRange);
 
 private:
 
