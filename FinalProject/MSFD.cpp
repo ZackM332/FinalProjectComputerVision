@@ -49,7 +49,7 @@ Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 	for (int r = 0; r < image.rows; r++) {
 		for (int c = 0; c < image.cols; c++) {
 			// variance
-			varMatrix[r][c] = variance(image, r, c, 5);
+			varMatrix[r][c] = variance(image, r, c, vRange);
 			if (varMin > varMatrix[r][c] || varMin == -1) {
 				varMin = varMatrix[r][c];
 			}
@@ -58,7 +58,7 @@ Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 			}
 
 			// entropy
-			entMatrix[r][c] = entropy(image, r, c, 5);
+			entMatrix[r][c] = entropy(image, r, c, eRange);
 			if (entMin > entMatrix[r][c] || entMin == -1) {
 				entMin = entMatrix[r][c];
 			}

@@ -88,7 +88,7 @@ Mat ORBKeypoints(Mat image) {
 // impact of multi-scale fractional derivative filtering.
 // Preconditions: inputFiles contains valid directories for image files, pathOut contains a valid directory, alphaMin <= alphaMax
 // Postconditions: Processed images will be saved in pathOut
-void evaluateFilter(std::vector<std::string> inputFiles, std::string pathOut, double alphaMin, double alphaMax) {
+void evaluateFilter(std::vector<std::string> inputFiles, std::string pathOut, double alphaMin, double alphaMax, int vRange, int eRange) {
 	for (int i = 0; i < inputFiles.size(); i++) {
 
 		std::cout << "Processing: " << inputFiles[i] << "\n";
@@ -99,7 +99,7 @@ void evaluateFilter(std::vector<std::string> inputFiles, std::string pathOut, do
 		auto timeStart = std::chrono::high_resolution_clock::now();
 
 		MSFD filterMSFD = MSFD();
-		Mat imageFiltered = filterMSFD.filter(image, alphaMin, alphaMax, 5, 5);
+		Mat imageFiltered = filterMSFD.filter(image, alphaMin, alphaMax, vRange, eRange);
 
 		auto timeStop = std::chrono::high_resolution_clock::now();
 		std::cout << "Time elapsed: " <<
@@ -267,7 +267,7 @@ int main(int argc, char* argv[]) {
 
 	std::vector<std::string> inputFiles = getFileNames(path);
 
-	evaluateFilter(inputFiles, pathOut, 0.5, 2.0);
+	evaluateFilter(inputFiles, pathOut, 0.5, 2.0, 2, 2);
 
 	return 0;
 }
