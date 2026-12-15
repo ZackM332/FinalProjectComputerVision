@@ -267,7 +267,7 @@ int main(int argc, char* argv[]) {
 
 	std::vector<std::string> inputFiles = getFileNames(path);
 
-	evaluateFilter(inputFiles, pathOut, 0.5, 2.0, 1, 1);
+	evaluateFilter(inputFiles, pathOut, 0.5, 2.0, 2, 2);
 
 	return 0;
 }
