@@ -120,7 +120,7 @@ void evaluateFilter(std::vector<std::string> inputFiles, std::string pathOut, do
 			std::chrono::duration_cast<std::chrono::milliseconds>(timeStop - timeStart) 
 			<< "\n";
 
-		std::string outputName = pathOut + "\\Original+Sift_" + p.filename().string();
+		std::string outputName = pathOut + "\\Original+SIFT_" + p.filename().string();
 		imwrite(outputName, imageSIFT);
 
 
@@ -133,7 +133,7 @@ void evaluateFilter(std::vector<std::string> inputFiles, std::string pathOut, do
 			std::chrono::duration_cast<std::chrono::milliseconds>(timeStop - timeStart)
 			<< "\n";
 
-		outputName = pathOut + "\\Filtered+Sift_" + p.filename().string();
+		outputName = pathOut + "\\Filtered+SIFT_" + p.filename().string();
 		imwrite(outputName, imageFilteredSIFT);
 
 
