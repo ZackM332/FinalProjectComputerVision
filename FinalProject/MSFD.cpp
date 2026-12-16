@@ -67,9 +67,12 @@ Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 			}
 		}
 	}
-	// normalization
+
+	// main fractional derivative loop
 	for (int r = 0; r < image.rows; r++) {
 		for (int c = 0; c < image.cols; c++) {
+
+			// normalization
 			// variance
 			if (varMin < varMax) {
 				varMatrix[r][c] = (varMatrix[r][c] - varMin) / (varMax - varMin);
@@ -85,24 +88,13 @@ Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 			else {
 				entMatrix[r][c] = 0;
 			}
-		}
-	}
 
-	// alpha calculation
-	std::vector<std::vector<double>> alphaMatrix(image.rows, std::vector<double>(image.cols, 0));
-	for (int r = 0; r < image.rows; r++) {
-		for (int c = 0; c < image.cols; c++) {
-			alphaMatrix[r][c] = aMin + (aMax - aMin) * ((varMatrix[r][c] + entMatrix[r][c]) / 2);
-		}
-	}
-
-	// main fractional derivative loop
-	for (int r = 0; r < image.rows; r++) {
-		for (int c = 0; c < image.cols; c++) {
+			// alpha calculation
+			double alpha = aMin + (aMax - aMin) * ((varMatrix[r][c] + entMatrix[r][c]) / 2);
 			
 			// Note to self: greyscale converted Mats use type uchar for each x, y
-			double fdx = fractionalDerivaiveX(image, r, c, alphaMatrix[r][c]);
-			double fdy = fractionalDerivaiveY(image, r, c, alphaMatrix[r][c]);
+			double fdx = fractionalDerivaiveX(image, r, c, alpha);
+			double fdy = fractionalDerivaiveY(image, r, c, alpha);
 
 			int filteredPixel = round(sqrt(fdx * fdx + fdy * fdy));
 
