@@ -29,11 +29,11 @@ using namespace cv;
 Mat SIFTKeypoints(Mat image) {
 	Ptr<SIFT> detector = SIFT::create();
 
-	std::vector<KeyPoint> keypoints1;
-	Mat descriptors1;
-	detector->detectAndCompute(image, noArray(), keypoints1, descriptors1);
+	std::vector<KeyPoint> keypoints;
+	Mat descriptors;
+	detector->detectAndCompute(image, noArray(), keypoints, descriptors);
 
-	drawKeypoints(image, keypoints1, image);
+	drawKeypoints(image, keypoints, image);
 
 	return image;
 }
@@ -44,11 +44,11 @@ Mat SIFTKeypoints(Mat image) {
 Mat KAZEKeypoints(Mat image) {
 	Ptr<KAZE> detector = KAZE::create();
 
-	std::vector<KeyPoint> keypoints1;
-	Mat descriptors1;
-	detector->detectAndCompute(image, noArray(), keypoints1, descriptors1);
+	std::vector<KeyPoint> keypoints;
+	Mat descriptors;
+	detector->detectAndCompute(image, noArray(), keypoints, descriptors);
 
-	drawKeypoints(image, keypoints1, image);
+	drawKeypoints(image, keypoints, image);
 
 	return image;
 }
@@ -59,11 +59,11 @@ Mat KAZEKeypoints(Mat image) {
 Mat BRISKKeypoints(Mat image) {
 	Ptr<BRISK> detector = BRISK::create();
 
-	std::vector<KeyPoint> keypoints1;
-	Mat descriptors1;
-	detector->detectAndCompute(image, noArray(), keypoints1, descriptors1);
+	std::vector<KeyPoint> keypoints;
+	Mat descriptors;
+	detector->detectAndCompute(image, noArray(), keypoints, descriptors);
 
-	drawKeypoints(image, keypoints1, image);
+	drawKeypoints(image, keypoints, image);
 
 	return image;
 }
@@ -74,11 +74,11 @@ Mat BRISKKeypoints(Mat image) {
 Mat ORBKeypoints(Mat image) {
 	Ptr<ORB> detector = ORB::create();
 
-	std::vector<KeyPoint> keypoints1;
-	Mat descriptors1;
-	detector->detectAndCompute(image, noArray(), keypoints1, descriptors1);
+	std::vector<KeyPoint> keypoints;
+	Mat descriptors;
+	detector->detectAndCompute(image, noArray(), keypoints, descriptors);
 
-	drawKeypoints(image, keypoints1, image);
+	drawKeypoints(image, keypoints, image);
 
 	return image;
 }
