@@ -31,6 +31,7 @@ private:
 
 	double alphaK(double alpha, int k);
 
+	double normalize(double val, double min, double max);
 };
 
 

@@ -28,6 +28,20 @@ MSFD::~MSFD() {
 
 }
 
+// normalize - normalizes a given value using min-max normalization
+// Preconditions: min <= val <= max
+// Postconditions: returns a min-max normalized version of val
+double MSFD::normalize(double val, double min, double max)
+{
+	if (min < max) {
+		return ((val - min) / (max - min));
+	}
+	else {
+		return 0.0;
+	}
+	return 0.0;
+}
+
 // filter - Apply Multi-Scale Fractional Derivative filtering to a given image as defined in
 // this article: https://ieeexplore.ieee.org/document/11044024
 // Preconditions: Mat image is a valid image, aMin < aMax
@@ -74,20 +88,10 @@ Mat MSFD::filter(Mat image, double aMin, double aMax, int vRange, int eRange)
 
 			// normalization
 			// variance
-			if (varMin < varMax) {
-				varMatrix[r][c] = (varMatrix[r][c] - varMin) / (varMax - varMin);
-			}
-			else {
-				varMatrix[r][c] = 0;
-			}
+			varMatrix[r][c] = normalize(varMatrix[r][c], varMin, varMax);
 
 			// entropy
-			if (entMin < entMax) {
-				entMatrix[r][c] = (entMatrix[r][c] - entMin) / (entMax - entMin);
-			}
-			else {
-				entMatrix[r][c] = 0;
-			}
+			entMatrix[r][c] = normalize(entMatrix[r][c], entMin, entMax);
 
 			// alpha calculation
 			double alpha = aMin + (aMax - aMin) * ((varMatrix[r][c] + entMatrix[r][c]) / 2);
